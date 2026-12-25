@@ -318,3 +318,26 @@ describe('admin deletes', () => {
     assert.equal((await admin.delete(`/api/admin/users/${me.id}`).set(XHR)).status, 400);
   });
 });
+
+describe('admin creates staff', () => {
+  test('only admins can, and the new account can sign in', async () => {
+    const { default: bcrypt } = await import('bcryptjs');
+    const make = async (email, role) => {
+      await models.User.create({ firstName: 'T', lastName: 'U', email, role, passwordHash: await bcrypt.hash('correct horse', 4) });
+      const a = agent();
+      assert.equal((await a.post('/api/auth/login').set(XHR).send({ email, password: 'correct horse' })).status, 200);
+      return a;
+    };
+    const admin = await make('new-admin@example.com', 'admin');
+    const staff = await make('new-staff@example.com', 'staff');
+    const body = { firstName: 'New', lastName: 'Hire', email: 'Hire@Example.com', password: 'first pass 123', role: 'staff' };
+    assert.equal((await staff.post('/api/admin/users').set(XHR).send(body)).status, 403);
+    assert.equal((await admin.post('/api/admin/users').set(XHR).send({ ...body, role: 'customer' })).status, 400);
+    const res = await admin.post('/api/admin/users').set(XHR).send(body);
+    assert.equal(res.status, 201);
+    assert.equal(res.body.user.role, 'staff');
+    assert.equal(res.body.user.passwordHash, undefined);
+    assert.equal((await admin.post('/api/admin/users').set(XHR).send(body)).status, 400);
+    assert.equal((await agent().post('/api/auth/login').set(XHR).send({ email: 'hire@example.com', password: 'first pass 123' })).status, 200);
+  });
+});

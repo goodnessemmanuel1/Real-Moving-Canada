@@ -1,3 +1,5 @@
+import { hashPassword } from '../lib/auth.js';
+import { email, password } from '../lib/validation.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { connectDb } from '../db.js';
@@ -86,6 +88,21 @@ router.get('/users', adminOnly, async (req, res) => {
     User.countDocuments(filter),
   ]);
   res.json({ items, total, page: p, perPage: PER_PAGE });
+});
+
+/** Creates a team account. The admin sets a first password and passes it on. */
+router.post('/users', adminOnly, async (req, res) => {
+  const data = z.object({
+    firstName: z.string().trim().min(1, 'Enter a first name.').max(60),
+    lastName: z.string().trim().min(1, 'Enter a last name.').max(60),
+    email,
+    password,
+    role: z.enum(['staff', 'admin']),
+  }).parse(req.body);
+  if (await User.exists({ email: data.email })) throw badRequest('An account with that email already exists.', { email: 'An account with that email already exists.' });
+  const { password: plain, ...fields } = data;
+  const user = await User.create({ ...fields, passwordHash: await hashPassword(plain) });
+  res.status(201).json({ user });
 });
 
 router.patch('/users/:id', adminOnly, async (req, res) => {

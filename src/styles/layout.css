@@ -337,7 +337,6 @@
 .starter input { width: 100%; min-width: 0; min-height: 54px; padding: 0 .9rem; border: 0; border-radius: 10px; font: inherit; font-size: 1rem; color: var(--navy); background: var(--white); }
 .starter-error { margin: .6rem 0 0; font-size: .85rem; color: #FFD7D9; }
 @media (max-width: 700px) { .starter-row { grid-template-columns: 1fr; } }
-.footer-social { display: inline-flex; align-items: center; gap: .45rem; }
 
 /* Toll-free number: a large block in the header on wide screens, a red strip below it elsewhere. */
 .header-call { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--navy); white-space: nowrap; }
@@ -376,3 +375,9 @@
   .mobile-action-bar .mab-call { background: var(--navy); color: var(--white); font-weight: 800; }
   .crews ul { grid-template-columns: 1fr; }
 }
+
+.footer-brand .footer-follow { margin: 1.25rem 0 .6rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--white); }
+.footer-socials { display: flex; flex-wrap: wrap; gap: .7rem; }
+.site-footer .footer-socials a { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; padding: 0 1.2rem; border-radius: 999px; background: var(--white); color: var(--navy); font-weight: 700; }
+.site-footer .footer-socials a:hover { background: var(--red); color: var(--white); text-decoration: none; }
+.footer-socials .icon { width: 22px; height: 22px; }

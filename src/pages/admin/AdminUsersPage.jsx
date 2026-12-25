@@ -7,6 +7,7 @@ import DataTable from '../../components/dashboard/DataTable.jsx';
 import FilterTabs from '../../components/dashboard/FilterTabs.jsx';
 import SearchInput from '../../components/dashboard/SearchInput.jsx';
 import PortalLoader from '../../components/dashboard/PortalLoader.jsx';
+import NewStaffForm from '../../components/dashboard/NewStaffForm.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js';
@@ -23,6 +24,8 @@ export default function AdminUsersPage() {
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
   const [msg, setMsg] = useState('');
+  const [adding, setAdding] = useState(false);
+  const [added, setAdded] = useState('');
   useEffect(() => { const t = setTimeout(() => { setQ(query.trim()); setPage(1); }, 400); return () => clearTimeout(t); }, [query]);
   const { data, loading, error, reload } = useAsync(() => fetchUsers({ role, q, page }), [role, q, page]);
 
@@ -41,6 +44,10 @@ export default function AdminUsersPage() {
   return (
     <>
       <PageIntro kicker="Admin" title="Users" text="Everyone with an account. Give teammates staff or admin access here." />
+      {added && <Notice tone="success">Account created for {added}. Send them the password privately.</Notice>}
+      {adding
+        ? <NewStaffForm onCancel={() => setAdding(false)} onCreated={(address) => { setAdding(false); setAdded(address); reload(); }} />
+        : <div className="actions add-member"><Button icon="user" onClick={() => { setAdded(''); setAdding(true); }}>Add team member</Button></div>}
       <FilterTabs label="Filter by role" options={TABS} value={role} onChange={(v) => { setRole(v); setPage(1); }} />
       <SearchInput label="Search users" value={query} onChange={setQuery} placeholder="Search name, email or phone" />
       {msg && <Notice tone="error">{msg}</Notice>}

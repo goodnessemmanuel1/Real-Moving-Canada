@@ -13,6 +13,11 @@ export default function SiteFooter() {
         <div className="footer-brand">
           <Logo tone="light" />
           <p className="footer-slogan">{COMPANY.services}</p>
+          <p className="footer-follow">Follow us</p>
+          <div className="footer-socials">
+            <a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" /> Instagram</a>
+            <a href={COMPANY.tiktok} target="_blank" rel="noopener noreferrer"><Icon name="tiktok" /> TikTok</a>
+          </div>
         </div>
         <nav aria-label="Company">
           <h2 className="footer-title">Company</h2>
@@ -33,8 +38,6 @@ export default function SiteFooter() {
             <li><a href={`tel:${COMPANY.phoneTel}`}>{COMPANY.phone}</a></li>
             <li><a href={`tel:${COMPANY.phone2Tel}`}>{COMPANY.phone2}</a></li>
             <li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
-            <li><a className="footer-social" href={COMPANY.instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" /> @realmovingcanada</a></li>
-            <li><a className="footer-social" href={COMPANY.tiktok} target="_blank" rel="noopener noreferrer"><Icon name="tiktok" /> @realmovingcanada.ca</a></li>
             <li>{address.street}<br />{address.city}, {address.province} {address.postal}</li>
           </ul>
         </div>

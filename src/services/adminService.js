@@ -12,6 +12,7 @@ export const fetchAdminOverview = () => wrap(get('/admin/overview'));
 export const fetchRequests = (params) => wrap(get(`/admin/requests?${qs(params)}`));
 export const updateRequestStatus = (reference, status) => patch(`/admin/requests/${encodeURIComponent(reference)}`, { status });
 export const deleteRequest = (reference) => wrap(api(`/admin/requests/${encodeURIComponent(reference)}`, { method: 'DELETE' }));
+export const createUser = (body) => wrap(api('/admin/users', { method: 'POST', body }));
 export const deleteUser = (id) => wrap(api(`/admin/users/${id}`, { method: 'DELETE' }));
 export const fetchAdminReviews = (status) => wrap(get(`/admin/reviews?${qs({ status })}`));
 export const updateReviewStatus = (id, status) => patch(`/admin/reviews/${id}`, { status });
