@@ -381,3 +381,16 @@
 .site-footer .footer-socials a { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; padding: 0 1.2rem; border-radius: 999px; background: var(--white); color: var(--navy); font-weight: 700; }
 .site-footer .footer-socials a:hover { background: var(--red); color: var(--white); text-decoration: none; }
 .footer-socials .icon { width: 22px; height: 22px; }
+
+/* Nothing may make the page slide sideways on a phone. */
+html, body { overflow-x: clip; overscroll-behavior-x: none; }
+@media (max-width: 420px) {
+  .header-bar { padding-inline: .75rem; gap: .35rem; }
+  .header-bar .logo { --logo-h: 44px; min-width: 0; }
+  .header-actions { flex: none; }
+  .header-cta-text { font-size: .68rem; padding: .45rem .6rem; letter-spacing: .02em; }
+}
+@media (max-width: 359px) {
+  .header-bar .logo { --logo-h: 40px; }
+  .call-strip small { display: none; }
+}
