@@ -6,6 +6,7 @@ import SuccessPanel from '../../components/common/SuccessPanel.jsx';
 import Checkbox from '../../components/forms/Checkbox.jsx';
 import FormAlert from '../../components/forms/FormAlert.jsx';
 import Honeypot from '../../components/forms/Honeypot.jsx';
+import CrewOptions from '../../components/quote/CrewOptions.jsx';
 import Stepper from '../../components/quote/Stepper.jsx';
 import CustomerStep from '../../components/quote/CustomerStep.jsx';
 import MoveStep from '../../components/quote/MoveStep.jsx';
@@ -33,7 +34,7 @@ const HEADINGS = [
  * Arriving from the calculator (?from=calculator) keeps the saved contact details but
  * replaces the move details with the calculator's route, items and services.
  */
-function initialQuote(serviceParam, fromCalculator) {
+function initialQuote(serviceParam, fromCalculator, route) {
   const draft = local.get(STORAGE_KEYS.quoteDraft);
   const estimate = fromEstimateDraft(session.get(STORAGE_KEYS.estimateDraft));
   const base = draft?.values
@@ -42,6 +43,9 @@ function initialQuote(serviceParam, fromCalculator) {
   if (serviceParam && QUOTE_SERVICES.some((s) => s.value === serviceParam) && !base.services.includes(serviceParam)) {
     base.services = [...base.services, serviceParam];
   }
+  // Arriving from the home page's "Moving from / to" box: that route wins over a saved draft.
+  if (route.fc) base.origin = { ...base.origin, city: route.fc, province: route.fp || base.origin.province };
+  if (route.tc) base.destination = { ...base.destination, city: route.tc, province: route.tp || base.destination.province };
   return { values: base, step: draft?.values && !fromCalculator ? Math.min(draft.step || 0, 2) : 0, resumed: !!draft?.values && !fromCalculator };
 }
 
@@ -52,7 +56,7 @@ export default function QuotePage() {
     jsonLd: breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Get a Quote', path: '/quote' }]),
   });
   const [params] = useSearchParams();
-  const initial = useMemo(() => initialQuote(params.get('service'), params.get('from') === 'calculator'), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const initial = useMemo(() => initialQuote(params.get('service'), params.get('from') === 'calculator', Object.fromEntries(params)), []); // eslint-disable-line react-hooks/exhaustive-deps
   const [step, setStep] = useState(initial.step);
   const [savedNotice, setSavedNotice] = useState(initial.resumed ? 'resumed' : '');
   const [submitted, setSubmitted] = useState(null);
@@ -94,6 +98,9 @@ export default function QuotePage() {
   return (
     <div className="quote-page">
       <div className="wrap">
+        {!submitted && step < 2 && form.values.origin.city && form.values.destination.city && (
+          <CrewOptions from={form.values.origin.city} to={form.values.destination.city} notes={form.values.notes} onNotes={(notes) => form.setValue('notes', notes)} />
+        )}
         <Stepper steps={QUOTE_STEPS} current={current} onSelect={submitted ? null : setStep} />
         <div className="quote-card card" ref={topRef} tabIndex={-1}>
           {submitted ? (

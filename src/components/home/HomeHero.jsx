@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Kicker from '../common/Kicker.jsx';
-import Button from '../common/Button.jsx';
+import QuoteStarter from './QuoteStarter.jsx';
 import Icon from '../common/Icon.jsx';
 import { MapleLeaf } from '../common/LogoMark.jsx';
 import { COMPANY, BRAND } from '../../constants/company.js';
@@ -8,8 +8,6 @@ import heroImage from '../../assets/images/hero-rmc.webp';
 import heroImageLarge from '../../assets/images/hero-rmc-2880.webp';
 import heroMobile from '../../assets/images/hero-rmc-mobile.webp';
 import heroMobileLarge from '../../assets/images/hero-rmc-mobile@2x.webp';
-
-const HERO_SERVICES = [['Residential', 'Commercial', 'Packing & Unpacking'], ['Junk Removal', 'Secure Storage']];
 
 /** Hero from the RMC brand mock-up: full-width photo, copy over the skyline. */
 export default function HomeHero() {
@@ -27,14 +25,7 @@ export default function HomeHero() {
           <Kicker>{COMPANY.motto}</Kicker>
           <h1 id="hero-title">Professional Moving Services Across Canada</h1>
           <p className="lead">{BRAND.message}</p>
-          <div className="hero-services" aria-label="Services">
-            {HERO_SERVICES.map((row) => (
-              <ul key={row[0]}>{row.map((s) => <li key={s}>{s}</li>)}</ul>
-            ))}
-          </div>
-          <div className="actions">
-            <Button to="/quote" size="lg" iconRight="arrow-right">Get a Free Quote</Button>
-          </div>
+          <QuoteStarter />
         </div>
       </div>
     </section>

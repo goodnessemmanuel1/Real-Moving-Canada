@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Icon from '../common/Icon.jsx';
 import Logo from '../common/Logo.jsx';
 import { COMPANY } from '../../constants/company.js';
 import { FOOTER_COMPANY_LINKS } from '../../constants/navigation.js';
@@ -32,6 +33,7 @@ export default function SiteFooter() {
             <li><a href={`tel:${COMPANY.phoneTel}`}>{COMPANY.phone}</a></li>
             <li><a href={`tel:${COMPANY.phone2Tel}`}>{COMPANY.phone2}</a></li>
             <li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
+            <li><a className="footer-social" href={COMPANY.instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" /> @realmovingcanada</a></li>
             <li>{address.street}<br />{address.city}, {address.province} {address.postal}</li>
           </ul>
         </div>

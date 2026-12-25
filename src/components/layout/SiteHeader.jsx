@@ -113,7 +113,7 @@ export default function SiteHeader() {
           <Link to={user ? accountHome : '/login'} className="icon-btn header-account" aria-label={user ? 'My account' : 'Login'} title={user ? 'My account' : 'Login'}>
             <Icon name="user" />
           </Link>
-          <Button to="/quote" className="header-cta" icon="mail">Get a Free Quote</Button>
+          <Button to="/quote" variant="red" className="header-cta cta-pop" icon="mail">Get a Free Quote</Button>
           <Link to="/quote" className="header-cta-text">Get a quote</Link>
           <button
             ref={toggleRef} type="button" className="icon-btn menu-toggle" aria-controls="site-nav" aria-expanded={menuOpen}

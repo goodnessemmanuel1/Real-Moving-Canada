@@ -322,3 +322,19 @@
   .site-header.menu-open ~ .mobile-action-bar { display: none; }
 }
 @keyframes mab-in { from { transform: translateY(100%); } to { transform: none; } }
+
+/* Calls to action that stand out: a soft pulsing ring. */
+.cta-pop { font-weight: 800; box-shadow: 0 8px 22px rgba(226,31,38,.35); animation: cta-pulse 2.2s ease-out infinite; }
+@keyframes cta-pulse { 0% { outline: 0 solid rgba(226,31,38,.55); } 70%, 100% { outline: 12px solid rgba(226,31,38,0); } }
+@media (prefers-reduced-motion: reduce) { .cta-pop { animation: none; } }
+.mobile-action-bar .mab-quote { background: var(--red); color: var(--white); font-weight: 800; }
+
+/* Hero route box */
+.starter { width: 100%; background: var(--navy); color: var(--white); border-radius: 16px; padding: 1rem 1.1rem 1.15rem; box-shadow: 0 18px 40px rgba(7,29,61,.3); }
+.starter-title { margin: 0 0 .6rem; font: 700 1.1rem var(--font-head); }
+.starter-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: .65rem; align-items: end; }
+.starter label { display: grid; gap: .3rem; font-size: .82rem; font-weight: 600; }
+.starter input { width: 100%; min-width: 0; min-height: 54px; padding: 0 .9rem; border: 0; border-radius: 10px; font: inherit; font-size: 1rem; color: var(--navy); background: var(--white); }
+.starter-error { margin: .6rem 0 0; font-size: .85rem; color: #FFD7D9; }
+@media (max-width: 700px) { .starter-row { grid-template-columns: 1fr; } }
+.footer-social { display: inline-flex; align-items: center; gap: .45rem; }

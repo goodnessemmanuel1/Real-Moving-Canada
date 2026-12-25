@@ -13,7 +13,7 @@ export default function CtaBand({
           <h2>{title}</h2>
           <p>{text}</p>
         </div>
-        <Button to={action.to} variant="light" iconRight="arrow-right">{action.label}</Button>
+        <Button to={action.to} variant="light" size="lg" className="cta-pop" iconRight="arrow-right">{action.label}</Button>
       </div>
     </section>
   );

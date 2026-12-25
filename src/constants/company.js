@@ -18,6 +18,7 @@ export const COMPANY = {
   phone3Tel: '+13062027026',
   email: 'info@realmovingcanada.ca',
   website: 'www.realmovingcanada.ca',
+  instagram: 'https://www.instagram.com/realmovingcanada',
   address: {
     street: '231 Flynn Bend',
     city: 'Saskatoon',

@@ -1,5 +1,6 @@
 /** 24×24 stroke icons — the original site's sprite, plus the ones the portal needs. */
 export const ICONS = {
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/>',
   truck: '<path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3.5 3.5v3.5h-7.5"/><circle cx="7" cy="17.5" r="1.9"/><circle cx="17" cy="17.5" r="1.9"/>',
   home: '<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
   building: '<rect x="4" y="3" width="10.5" height="18" rx="1"/><path d="M14.5 9H20v12h-5.5M7.5 7h3.5M7.5 11h3.5M7.5 15h3.5"/>',
