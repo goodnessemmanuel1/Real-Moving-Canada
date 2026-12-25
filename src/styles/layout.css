@@ -338,3 +338,41 @@
 .starter-error { margin: .6rem 0 0; font-size: .85rem; color: #FFD7D9; }
 @media (max-width: 700px) { .starter-row { grid-template-columns: 1fr; } }
 .footer-social { display: inline-flex; align-items: center; gap: .45rem; }
+
+/* Toll-free number: a large block in the header on wide screens, a red strip below it elsewhere. */
+.header-call { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--navy); white-space: nowrap; }
+.header-call-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--red); color: var(--white); }
+.header-call-icon .icon { width: 21px; height: 21px; }
+.header-call > span:last-child { display: grid; line-height: 1.15; }
+.header-call small { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.header-call strong { font: italic 800 1.4rem var(--font-head); }
+.call-strip { display: none; align-items: center; justify-content: center; gap: .6rem; height: 52px; background: linear-gradient(100deg, var(--red-dark), var(--red) 55%); color: var(--white); text-decoration: none; white-space: nowrap; }
+.call-strip-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--white); color: var(--red); animation: ring 3s ease-in-out infinite; }
+.call-strip-icon .icon { width: 17px; height: 17px; }
+.call-strip small { font-size: .7rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.call-strip strong { font: italic 800 clamp(1.25rem, 6vw, 1.5rem) var(--font-head); }
+@keyframes ring { 0%, 80%, 100% { transform: rotate(0); } 84%, 92% { transform: rotate(-16deg); } 88%, 96% { transform: rotate(16deg); } }
+@media (prefers-reduced-motion: reduce) { .call-strip-icon { animation: none; } }
+@media (max-width: 1500px) { .header-call { display: none; } .call-strip { display: flex; } }
+.nav-social { display: flex; justify-content: center; gap: 1rem; margin-top: .5rem; }
+.nav-social a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); color: var(--navy); }
+.nav-social .icon { width: 22px; height: 22px; }
+
+@media (max-width: 960px) {
+  .site-nav { top: calc(var(--header-h) + 52px); }
+  .header-cta-text { background: var(--red); color: var(--white); padding: .5rem .8rem; border-radius: 999px; }
+}
+
+/* Phones: tighter hero so the quote box and its Next button are on the first screen. */
+@media (max-width: 600px) {
+  .hero .kicker { display: none; }
+  .hero-grid { padding-block: 1.1rem 0; }
+  .hero-inner { gap: .7rem; }
+  .hero h1 { font-size: clamp(1.7rem, 7.6vw, 2.2rem); }
+  .hero .lead { font-size: .95rem; margin: 0; }
+  .starter { padding: .85rem; }
+  .starter-row { gap: .5rem; }
+  .starter input { min-height: 48px; }
+  .mobile-action-bar .mab-call { background: var(--navy); color: var(--white); font-weight: 800; }
+  .crews ul { grid-template-columns: 1fr; }
+}

@@ -58,7 +58,7 @@ export const businessJsonLd = () => ({
     addressCountry: 'CA',
   },
   areaServed: { '@type': 'Country', name: 'Canada' },
-  sameAs: [COMPANY.instagram],
+  sameAs: [COMPANY.instagram, COMPANY.tiktok],
 });
 
 export const faqJsonLd = (items) => ({

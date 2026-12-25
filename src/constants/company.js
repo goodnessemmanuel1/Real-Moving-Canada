@@ -19,6 +19,7 @@ export const COMPANY = {
   email: 'info@realmovingcanada.ca',
   website: 'www.realmovingcanada.ca',
   instagram: 'https://www.instagram.com/realmovingcanada',
+  tiktok: 'https://www.tiktok.com/@realmovingcanada.ca',
   address: {
     street: '231 Flynn Bend',
     city: 'Saskatoon',

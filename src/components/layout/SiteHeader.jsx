@@ -100,16 +100,17 @@ export default function SiteHeader() {
             <Button to="/quote" block icon="mail">Get a Free Quote</Button>
             <Button href={`tel:${COMPANY.phoneTel}`} variant="outline" block icon="phone">{COMPANY.phone}</Button>
             <Button href={`tel:${COMPANY.phone2Tel}`} variant="outline" block icon="phone">{COMPANY.phone2}</Button>
+            <div className="nav-social">
+              <a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon name="instagram" /></a>
+              <a href={COMPANY.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok"><Icon name="tiktok" /></a>
+            </div>
           </div>
         </nav>
         <div className="header-actions">
-          <div className="header-phones">
-            <span className="header-phone-icon"><Icon name="phone" /></span>
-            <span>
-              <a href={`tel:${COMPANY.phoneTel}`}>{COMPANY.phone}</a>
-              <a href={`tel:${COMPANY.phone2Tel}`}>{COMPANY.phone2}</a>
-            </span>
-          </div>
+          <a className="header-call" href={`tel:${COMPANY.phoneTel}`}>
+            <span className="header-call-icon"><Icon name="phone" /></span>
+            <span><small>Call us toll-free</small><strong>{COMPANY.phone}</strong></span>
+          </a>
           <Link to={user ? accountHome : '/login'} className="icon-btn header-account" aria-label={user ? 'My account' : 'Login'} title={user ? 'My account' : 'Login'}>
             <Icon name="user" />
           </Link>
@@ -123,6 +124,11 @@ export default function SiteHeader() {
           </button>
         </div>
       </div>
+      <a className="call-strip" href={`tel:${COMPANY.phoneTel}`}>
+        <span className="call-strip-icon"><Icon name="phone" /></span>
+        <small>Call us toll-free</small>
+        <strong>{COMPANY.phone}</strong>
+      </a>
     </header>
   );
 }

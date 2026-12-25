@@ -8,7 +8,7 @@ export default function MobileActionBar() {
   if (useLocation().pathname === '/pricing') return null;
   return (
     <nav className="mobile-action-bar" aria-label="Quick actions">
-      <a href={`tel:${COMPANY.phoneTel}`} className="mab-call"><Icon name="phone" /><span>Call us</span></a>
+      <a href={`tel:${COMPANY.phoneTel}`} className="mab-call"><Icon name="phone" /><span>Call now</span></a>
       <Link to="/quote" className="mab-quote"><span>Get a Free Quote</span><Icon name="arrow-right" /></Link>
     </nav>
   );

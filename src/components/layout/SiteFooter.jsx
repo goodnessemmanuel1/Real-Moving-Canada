@@ -34,6 +34,7 @@ export default function SiteFooter() {
             <li><a href={`tel:${COMPANY.phone2Tel}`}>{COMPANY.phone2}</a></li>
             <li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
             <li><a className="footer-social" href={COMPANY.instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" /> @realmovingcanada</a></li>
+            <li><a className="footer-social" href={COMPANY.tiktok} target="_blank" rel="noopener noreferrer"><Icon name="tiktok" /> @realmovingcanada.ca</a></li>
             <li>{address.street}<br />{address.city}, {address.province} {address.postal}</li>
           </ul>
         </div>
