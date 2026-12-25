@@ -99,7 +99,6 @@ export default function SiteHeader() {
           <div className="nav-mobile-extra">
             <Button to="/quote" block icon="mail">Get a Free Quote</Button>
             <Button href={`tel:${COMPANY.phoneTel}`} variant="outline" block icon="phone">{COMPANY.phone}</Button>
-            <Button href={`tel:${COMPANY.phone2Tel}`} variant="outline" block icon="phone">{COMPANY.phone2}</Button>
             <div className="nav-social">
               <a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon name="instagram" /></a>
               <a href={COMPANY.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok"><Icon name="tiktok" /></a>

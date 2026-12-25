@@ -36,7 +36,6 @@ export default function SiteFooter() {
           <h2 className="footer-title">Contact</h2>
           <ul className="footer-contact">
             <li><a href={`tel:${COMPANY.phoneTel}`}>{COMPANY.phone}</a></li>
-            <li><a href={`tel:${COMPANY.phone2Tel}`}>{COMPANY.phone2}</a></li>
             <li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
             <li>{address.street}<br />{address.city}, {address.province} {address.postal}</li>
           </ul>

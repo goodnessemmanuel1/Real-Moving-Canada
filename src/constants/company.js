@@ -11,9 +11,7 @@ export const COMPANY = {
   /** Toll-free — the primary number shown everywhere a single phone number appears. */
   phone: '1-888-221-1443',
   phoneTel: '+18882211443',
-  /** Local Saskatoon lines — shown alongside the toll-free number where more than one appears. */
-  phone2: '+1 (306) 880 4560',
-  phone2Tel: '+13068804560',
+  /** Local Saskatoon line, listed on the contact page. */
   phone3: '+1 (306) 202 7026',
   phone3Tel: '+13062027026',
   email: 'info@realmovingcanada.ca',

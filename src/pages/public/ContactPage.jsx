@@ -20,7 +20,7 @@ export default function ContactPage() {
       <PageHero
         variant="banner"
         kicker="Contact" title="Let’s talk about your move"
-        text={`${COMPANY.motto}. Call ${COMPANY.phone} or ${COMPANY.phone2}, send a message, or start a quote.`}
+        text={`${COMPANY.motto}. Call ${COMPANY.phone}, send a message, or start a quote.`}
         image={truckBanner} imageAlt="Real Moving Canada truck with the RMC livery, movers and moving supplies"
         actions={<><Button to="/quote" variant="light" icon="mail">Get a Free Quote</Button><Button href={`tel:${COMPANY.phoneTel}`} variant="ghost-light" icon="phone">Call now</Button></>}
       />
@@ -31,7 +31,7 @@ export default function ContactPage() {
             <h2 id="reach-title">Contact information</h2>
             <p className="lead">Questions about a move or a quote? Call, email, or send a message and our team will get back to you.</p>
             <ul className="contact-list">
-              <li><span className="icon-tile"><Icon name="phone" /></span><div><small>Call today</small><a href={`tel:${COMPANY.phoneTel}`}>{COMPANY.phone} (toll-free)</a><a href={`tel:${COMPANY.phone2Tel}`}>{COMPANY.phone2}</a><a href={`tel:${COMPANY.phone3Tel}`}>{COMPANY.phone3}</a></div></li>
+              <li><span className="icon-tile"><Icon name="phone" /></span><div><small>Call today</small><a href={`tel:${COMPANY.phoneTel}`}>{COMPANY.phone} (toll-free)</a><a href={`tel:${COMPANY.phone3Tel}`}>{COMPANY.phone3}</a></div></li>
               <li><span className="icon-tile"><Icon name="mail" /></span><div><small>Email</small><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></div></li>
               <li><span className="icon-tile"><Icon name="pin" /></span><div><small>Business address</small><span>{address.street}<br />{address.city}, {address.province} {address.postal}</span></div></li>
               <li><span className="icon-tile"><Icon name="map" /></span><div><small>Service area</small><span>Residential, commercial and long-distance moves across Canada.</span></div></li>
